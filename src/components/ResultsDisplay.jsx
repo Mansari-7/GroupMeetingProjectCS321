@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { JoinGroup } from "../app/actions";
 
 // Placeholder data
 const GROUPS = [
@@ -43,31 +44,32 @@ const GROUPS = [
 
 export default function ResultsDisplay() {
   const [groups, setGroups] = useState(GROUPS);
-	const [joinedIds, setJoinedIds] = useState([]);
+  const [joinedIds, setJoinedIds] = useState([]);
 
-	const handleJoin = (id) => {
-		console.log('handled join');
-		const updatedGroups = groups.map((group) => {
-			if (group.id !== id) return group;
+  const handleJoin = async (id) => {
+    const result = await JoinGroup(id, "You");
+    console.log("handled join");
+    const updatedGroups = groups.map((group) => {
+      if (group.id !== id) return group;
 
-			const newMembers = [...group.members, "You"];
-			return { ...group, members: newMembers };
-		});
+      const newMembers = [...group.members, "You"];
+      return { ...group, members: newMembers };
+    });
 
-		setGroups(updatedGroups);
-		setJoinedIds([...joinedIds, id]);
-	};
+    setGroups(updatedGroups);
+    setJoinedIds([...joinedIds, id]);
+  };
 
   return (
     <main className="flex flex-col gap-2">
-			<span className="w-full items-end">
-				<p className="px-2 font-bold">Results shown below.</p>
-			</span>
+      <span className="w-full items-end">
+        <p className="px-2 font-bold">Results shown below.</p>
+      </span>
       {groups.map((group) => (
         <SessionResult
           key={group.id}
           group={group}
-					joined={joinedIds.includes(group.id)}
+          joined={joinedIds.includes(group.id)}
           onJoin={() => handleJoin(group.id)}
         />
       ))}
@@ -76,7 +78,7 @@ export default function ResultsDisplay() {
 }
 
 function SessionResult({ group, joined, onJoin }) {
-	const isFull = group.members.length >= group.capacity;
+  const isFull = group.members.length >= group.capacity;
 
   return (
     <article className="border rounded-sm bg-[rgb(248,255,216)]">
@@ -99,17 +101,19 @@ function SessionResult({ group, joined, onJoin }) {
           <p className="ml-auto mt-2">{group.compatibility}% Match</p>
 
           {joined ? (
-            <p className="ml-auto text-sm font-semibold text-[#315510]">✔ Joined</p>
+            <p className="ml-auto text-sm font-semibold text-[#315510]">
+              ✔ Joined
+            </p>
           ) : (
-						<button
-							type="button"
-							onClick={onJoin}
-							className={isFull ? "full-button" : "join-button"}
-							disabled={isFull}
-						>
-							{isFull ? "Full": "Join"}
-						</button>
-					)}
+            <button
+              type="button"
+              onClick={onJoin}
+              className={isFull ? "full-button" : "join-button"}
+              disabled={isFull}
+            >
+              {isFull ? "Full" : "Join"}
+            </button>
+          )}
         </div>
       </div>
 
@@ -127,14 +131,26 @@ function SessionResult({ group, joined, onJoin }) {
 function StudyProfile({ group }) {
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-5">
-      <dt className="font-bold text-gray-600"><p>Subject</p></dt>
-      <dd className="text-right"><p>{group.course.replace(" ", "")}</p></dd>
+      <dt className="font-bold text-gray-600">
+        <p>Subject</p>
+      </dt>
+      <dd className="text-right">
+        <p>{group.course.replace(" ", "")}</p>
+      </dd>
 
-      <dt className="font-bold text-gray-600"><p>Style</p></dt>
-      <dd className="text-right"><p>{group.style}</p></dd>
+      <dt className="font-bold text-gray-600">
+        <p>Style</p>
+      </dt>
+      <dd className="text-right">
+        <p>{group.style}</p>
+      </dd>
 
-      <dt className="font-bold text-gray-600"><p>Topics</p></dt>
-      <dd className="text-right"><p>{group.topics}</p></dd>
+      <dt className="font-bold text-gray-600">
+        <p>Topics</p>
+      </dt>
+      <dd className="text-right">
+        <p>{group.topics}</p>
+      </dd>
     </dl>
   );
 }
@@ -155,7 +171,9 @@ function SessionMembers({ members, capacity }) {
           </div>
         ))}
       </div>
-      <p>{members.length}/{capacity} members</p>
+      <p>
+        {members.length}/{capacity} members
+      </p>
     </section>
   );
 }
