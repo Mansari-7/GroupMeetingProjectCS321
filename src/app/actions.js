@@ -36,16 +36,8 @@ export async function getSessions(prefs) {
 	// Build the shape ResultsDisplay expects
 	const sessions = [];
 	for (const row of rows) {
-		const members = db
-			.prepare("SELECT MemberName FROM SESSION_MEMBER WHERE SessionID = ?")
-			.all(row.SessionID)
-			.map((m) => m.MemberName);
-
-		const topics = db
-			.prepare("SELECT TopicName FROM SESSION_TOPIC WHERE SessionID = ?")
-			.all(row.SessionID)
-			.map((t) => t.TopicName)
-			.join(", ");
+		const members = getMembers(row.SessionID);
+		const topics = getTopics(row.SessionID);
 
 		sessions.push({
 			id: row.SessionID,
@@ -64,14 +56,33 @@ export async function getSessions(prefs) {
 	return sessions;
 }
 
+function getTopics(sessionID) {
+	return db
+		.prepare("SELECT TopicName FROM SESSION_TOPIC WHERE SessionID = ?")
+		.all(sessionID)
+		.map((t) => t.TopicName)
+		.join(", ");
+}
+
+function getMembers(sessionID) {
+	return db
+		.prepare("SELECT MemberName FROM SESSION_MEMBER WHERE SessionID = ?")
+		.all(sessionID)
+		.map((m) => m.MemberName);
+}
+
 export async function joinSession(sessionID, newMember) {
 	db.prepare(`
 		INSERT INTO SESSION_MEMBER VALUES (?, ?)
 	`).run(sessionID, newMember);
+
+	return getMembers(sessionID);
 }
 
 export async function leaveSession(sessionID, memberToRemove) {
 	db.prepare(`
 		DELETE FROM SESSION_MEMBER WHERE SessionID = ? AND MemberName = ?
 	`).run(sessionID, memberToRemove);
+
+	return getMembers(sessionID);
 }

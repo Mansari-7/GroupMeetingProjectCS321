@@ -2,16 +2,22 @@
 import { joinSession, leaveSession } from "@/app/actions";
 
 export default function ResultsDisplay({ sessions, onMemberChange }) {
+	/*
+	Event handlers
+	When the user presses join/leave (in this client component):
+	1. joinSession()/leaveSession() server action is called and the database is updated
+	2. Client is updated to reflect this server action
+	*/
   async function handleJoin(session) {
-    await joinSession(session.id, "You");
-    onMemberChange(session.id, [...session.members, "You"]);
+    const members = await joinSession(session.id, "You");
+    onMemberChange(session.id, members);
   }
-
   async function handleLeave(session) {
-    await leaveSession(session.id, "You");
-    onMemberChange(session.id, session.members.filter((name) => name !== "You"));
+    const members = await leaveSession(session.id, "You");
+    onMemberChange(session.id, members);
   }
 
+	//When the database has no sessions available
   if (sessions.length == 0) {
     return (
       <main>
@@ -21,7 +27,7 @@ export default function ResultsDisplay({ sessions, onMemberChange }) {
   }
 
   return (
-    <main className="flex flex-col gap-2 overflow-y-auto overflow-x-hidden w-full min-w-0">
+    <main className="flex flex-col gap-2 overflow-y-auto">
       <span className="w-full items-end">
         <p className="px-2 font-bold">Results shown below.</p>
       </span>
@@ -98,22 +104,22 @@ function SessionResult({ session, onJoin, onLeave }) {
 
 function StudyProfile({ session }) {
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-5">
-      <dt className="font-bold text-gray-600"><p>Subject</p></dt>
-      <dd className="text-right"><p>{session.course.replace(" ", "")}</p></dd>
+    <div className="grid grid-cols-[auto_1fr] gap-x-5 w-36">
+      <p className="font-bold text-gray-600">Subject</p>
+      <p className="text-right">{session.course.replace(" ", "")}</p>
 
-      <dt className="font-bold text-gray-600"><p>Style</p></dt>
-      <dd className="text-right"><p>{session.style}</p></dd>
+      <p className="font-bold text-gray-600">Style</p>
+      <p className="text-right">{session.style}</p>
 
-      <dt className="font-bold text-gray-600"><p>Topics</p></dt>
-      <dd className="text-right"><p>{session.topics}</p></dd>
-    </dl>
+      <p className="font-bold text-gray-600">Topics</p>
+      <p className="text-right">{session.topics}</p>
+    </div>
   );
 }
 
 function SessionMembers({ members, capacity }) {
   return (
-    <section>
+    <section className="mr-2">
       <div className="flex flex-wrap gap-1 mt-1 mb-1">
         {members.map((name) => (
           <div key={name} className="flex gap-1">

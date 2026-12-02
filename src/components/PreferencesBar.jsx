@@ -4,13 +4,19 @@ import { useState } from "react";
 import { getSessions } from "@/app/actions";
 
 export default function PreferencesBar({ onSearch }) {
-  const [preferences, setPreferences] = useState({
+	//Store a local variable for the current preferences state
+	const defaultPrefs = {
     capacity: "",
     location: "",
     course: "",
     meetingTime: "",
-  });
+  };
+  const [preferences, setPreferences] = useState(defaultPrefs);
 
+	//Event handler
+	//When user changes their preferences:
+	// 1. preferences are updated and getSessions() server action is called
+	// 2. The new sessions are sent back to server to be sent as a prop to update the resultsdisplay client component
   async function handleChange(event) {
     const { name, value } = event.target;
 

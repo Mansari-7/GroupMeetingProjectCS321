@@ -5,8 +5,10 @@ import ResultsDisplay from "@/components/ResultsDisplay";
 import { useState } from 'react';
 
 export default function HomeClient({ initialSessions }) {
+	//Stores current sessions state
 	const [sessions, setSessions] = useState(initialSessions);
 
+	//The members in a session are updated and sent back to client
 	function changeMembers(id, members) {
 		setSessions(sessions.map((session) => (session.id === id ? {...session, members: members} : session)))
 	}

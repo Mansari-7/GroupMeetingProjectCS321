@@ -8,10 +8,9 @@
     "start": "next start"
   },
   "dependencies": {
-    "better-sqlite3": "^13.0.3",
+    "better-sqlite3": "^13.2.0",
     "geist": "^1.9.2",
     "next": "16.4.5",
-    "ollama": "^0.6.4",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
