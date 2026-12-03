@@ -3,6 +3,10 @@
 The system displays a list of relevant study session results and then the user can manually join that study session.
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Demo
+
+<img src="./demo.gif" width="700" height="1000" alt="demo">
+
 ## Getting Started
 
 ### Installation
