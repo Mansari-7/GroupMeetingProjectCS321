@@ -5,14 +5,29 @@ import { askAI } from "@/app/assistant";
 
 export default function QuestionForm() {
   const [question, setQuestion] = useState("");
-	const [answer, setAnswer] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleSubmit(event) {
     event.preventDefault();
 
     const trimmedQuestion = question.trim();
-		const aiResponse = await askAI(question);
-		setAnswer(aiResponse);
+
+    if (!trimmedQuestion || isLoading) return;
+
+    setIsLoading(true);
+    setError("");
+    setAnswer("");
+
+    try {
+      const aiResponse = await askAI(trimmedQuestion);
+      setAnswer(aiResponse);
+    } catch {
+      setError("Unable to get an AI response. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -33,9 +48,10 @@ export default function QuestionForm() {
 
         <button
           type="submit"
+          disabled={!question.trim() || isLoading}
           className="rounded-md bg-[#a2c753] px-4 py-2 font-semibold text-black disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Send
+          {isLoading ? "Sending..." : "Send"}
         </button>
       </form>
 
@@ -46,7 +62,9 @@ export default function QuestionForm() {
           aria-live="polite"
           className="min-h-24 whitespace-pre-wrap rounded-md border border-gray-300 bg-white p-3 text-black"
         >
-          {answer || "The AI response will appear here."}
+          {isLoading
+            ? "Thinking..."
+            : error || answer || "The AI response will appear here."}
         </div>
       </div>
     </div>
