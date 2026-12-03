@@ -5,7 +5,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Demo
 
-![Demo](./demo.gif)
+<img src="./demo.gif" width="700" height="1000" alt="demo">
 
 ## Getting Started
 
