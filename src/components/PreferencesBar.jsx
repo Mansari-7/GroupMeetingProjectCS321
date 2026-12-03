@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { getSessions } from "@/app/actions";
-import AskAI from "@/components/AskAI";
 
 const COURSES = [
 	"CS 110", "CS 112", "CS 211", "CS 262", "CS 310", "CS 321", "CS 330", "CS 367", "CS 471", "CS 483",
