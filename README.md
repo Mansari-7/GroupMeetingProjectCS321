@@ -1,6 +1,58 @@
+# Study Session Finder
+
+The system displays a list of relevant study session results and then the user can manually join that study session.
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
+
+### Installation
+
+**1. Install Node.js**
+
+This will allow us to run any command involving the **npm** keyword.
+To verify you have node.js installed, run the following command:
+```bash
+node -v
+npm -v
+```
+
+If you do not have node.js installed, you can either:
+- Download Node.js directly from: https://nodejs.org.
+- Use a software management tool, such as Chocolatey for Windows or Brew for MacOS, and running one of the following commands:
+```bash
+choco install node # This is for Windows
+brew install node # This is for MacOS
+```
+
+**2. Install Ollama**
+
+Ollama is a local AI API, which we used in our project. Ollama allows you to access the responses from the AI, which is required for this project to compile. To verify you have Ollama installed, run the following command:
+```bash
+ollama --version
+```
+For an additional sanity check, go to http://127.0.0.1:11434/ and the website should show text that "Ollama is running."
+
+If you do not have Ollama installed, you can either:
+- Download Ollama manually from: https://ollama.com/download.
+- Use a software management tool, such as Chocolatey for Windows or Brew for MacOS, and running one of the following commands:
+```bash
+choco install ollama # This is for Windows
+brew install ollama # This is for MacOS
+```
+- Use docker, and run a docker command to avoid the normal installer
+
+We will need to use a certain Ollama model in our project, which is qwen3:4b-instruct. Run the following command:
+```bash
+ollama pull qwen3:4b-instruct
+```
+
+**2. Clone this repository**
+
+Run the following command to clone the repository on your local computer:
+```bash
+git clone https://github.com/Mansari-7/GroupMeetingProjectCS321.git
+```
+### Running the project
 
 First, run the development server:
 
