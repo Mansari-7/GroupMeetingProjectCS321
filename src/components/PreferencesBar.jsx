@@ -10,7 +10,7 @@ const COURSES = [
 	"ECE 301", "ECE 285", "STAT 344", "IT 104",
 ];
 
-export default function PreferencesBar({ onSearch, sessions }) {
+export default function PreferencesBar({ onSearch }) {
 	//Store a local variable for the current preferences state
 	const defaultPrefs = {
     capacity: "",

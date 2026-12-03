@@ -3,7 +3,6 @@ import TopBar from "@/components/TopBar";
 import PreferencesBar from "@/components/PreferencesBar";
 import ResultsDisplay from "@/components/ResultsDisplay";
 import { useState } from 'react';
-import QuestionForm from "./QuestionForm";
 
 export default function HomeClient({ initialSessions }) {
 	//Stores current sessions state
@@ -25,7 +24,7 @@ export default function HomeClient({ initialSessions }) {
 			<TopBar />
 			<div className="flex min-h-0 pb-2">
 				<div className="self-start">
-					<PreferencesBar onSearch={handleSearch} sessions={sessions}/>
+					<PreferencesBar onSearch={handleSearch}/>
 				</div>
 				<ResultsDisplay sessions={sessions} prefs={prefs} onMemberChange={changeMembers}/>
 			</div>
