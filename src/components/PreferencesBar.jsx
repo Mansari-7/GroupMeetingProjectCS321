@@ -74,20 +74,13 @@ export default function PreferencesBar({ onSearch, sessions }) {
             value={preferences.course}
             onChange={handleChange}
           >
+						<option value="">Any</option>
 						{COURSES.map((c) => (
 							<option key={c} value={c}>{c}</option>
 						))}
           </select>
 
-					{/* AskAI assistant for MeetingTime */}
-					<span className="flex items-center gap-1">
-						<label htmlFor="meetingTime">MeetingTime</label>
-						<AskAI
-							question="What meeting time would give me the highest match scores?"
-							context={{ preferences, topSessions: sessions.slice(0, 3) }}
-							side="left-0"
-						/>
-					</span>
+					<label htmlFor="meetingTime">MeetingTime</label>
           <input
             type="datetime-local"
             name="meetingTime"

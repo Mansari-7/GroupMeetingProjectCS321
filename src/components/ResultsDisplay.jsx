@@ -33,7 +33,7 @@ export default function ResultsDisplay({ sessions, prefs, onMemberChange }) {
         <p className="px-2 font-bold">Results shown below.</p>
 				<AskAI
 					question="Which session should I join first?"
-					context={{ preferences: prefs, topSessions: sessions.slice(0, 3) }}
+					context={{ userPreferences: prefs, searchResults: sessions }}
 					side="left-0"
 				/>
       </span>
@@ -76,7 +76,7 @@ function SessionResult({ session, prefs, onJoin, onLeave }) {
 						<p>{session.compatibility}% Match</p>
 						<AskAI
 							question="Why is this session a match for me?"
-							context={{ preferences: prefs, session }}
+							context={{ userPreferences: prefs, thisSession: session }}
 						/>
 					</div>
 
