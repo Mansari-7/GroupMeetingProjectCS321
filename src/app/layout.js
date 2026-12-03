@@ -8,7 +8,7 @@ const pixelify = Pixelify_Sans({
 });
 
 export const metadata = {
-  title: "Study Group Finder App",
+  title: "Study Session Finder App",
 };
 
 export default function RootLayout({ children }) {

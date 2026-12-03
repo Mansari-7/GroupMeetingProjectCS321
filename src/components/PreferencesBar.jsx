@@ -2,8 +2,15 @@
 
 import { useState } from "react";
 import { getSessions } from "@/app/actions";
+import AskAI from "@/components/AskAI";
 
-export default function PreferencesBar({ onSearch }) {
+const COURSES = [
+	"CS 110", "CS 112", "CS 211", "CS 262", "CS 310", "CS 321", "CS 330", "CS 367", "CS 471", "CS 483",
+	"MATH 113", "MATH 114", "MATH 125", "MATH 203", "PHYS 106", "PHYS 160",
+	"ECE 301", "ECE 285", "STAT 344", "IT 104",
+];
+
+export default function PreferencesBar({ onSearch, sessions }) {
 	//Store a local variable for the current preferences state
 	const defaultPrefs = {
     capacity: "",
@@ -16,15 +23,15 @@ export default function PreferencesBar({ onSearch }) {
 	//Event handler
 	//When user changes their preferences:
 	// 1. preferences are updated and getSessions() server action is called
-	// 2. The new sessions are sent back to server to be sent as a prop to update the resultsdisplay client component
+	// 2. The new sessions and preferences are sent back to server to be sent as a prop to update the resultsdisplay client component
   async function handleChange(event) {
     const { name, value } = event.target;
 
 		const newPreferences = {...preferences, [name]: value };
     setPreferences(newPreferences);
 
-		const sessions = await getSessions(newPreferences);
-		onSearch(sessions);
+		const newSessions = await getSessions(newPreferences);
+		onSearch(newSessions, newPreferences);
   }
 
   return (
@@ -67,30 +74,20 @@ export default function PreferencesBar({ onSearch }) {
             value={preferences.course}
             onChange={handleChange}
           >
-						<option value="">Any</option>
-            <option value="CS 110">CS 110</option>
-            <option value="CS 112">CS 112</option>
-            <option value="CS 211">CS 211</option>
-            <option value="CS 262">CS 262</option>
-            <option value="CS 310">CS 310</option>
-            <option value="CS 321">CS 321</option>
-            <option value="CS 330">CS 330</option>
-            <option value="CS 367">CS 367</option>
-            <option value="CS 471">CS 471</option>
-            <option value="CS 483">CS 483</option>
-            <option value="MATH 113">MATH 113</option>
-            <option value="MATH 114">MATH 114</option>
-            <option value="MATH 125">MATH 125</option>
-            <option value="MATH 203">MATH 203</option>
-            <option value="PHYS 106">PHYS 106</option>
-            <option value="PHYS 160">PHYS 160</option>
-            <option value="ECE 301">ECE 301</option>
-            <option value="ECE 285">ECE 285</option>
-            <option value="STAT 344">STAT 344</option>
-            <option value="IT 104">IT 104</option>
+						{COURSES.map((c) => (
+							<option key={c} value={c}>{c}</option>
+						))}
           </select>
 
-          <label htmlFor="meetingTime">MeetingTime</label>
+					{/* AskAI assistant for MeetingTime */}
+					<span className="flex items-center gap-1">
+						<label htmlFor="meetingTime">MeetingTime</label>
+						<AskAI
+							question="What meeting time would give me the highest match scores?"
+							context={{ preferences, topSessions: sessions.slice(0, 3) }}
+							side="left-0"
+						/>
+					</span>
           <input
             type="datetime-local"
             name="meetingTime"

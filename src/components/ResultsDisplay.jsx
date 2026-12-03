@@ -1,7 +1,8 @@
 "use client";
 import { joinSession, leaveSession } from "@/app/actions";
+import AskAI from "@/components/AskAI";
 
-export default function ResultsDisplay({ sessions, onMemberChange }) {
+export default function ResultsDisplay({ sessions, prefs, onMemberChange }) {
 	/*
 	Event handlers
 	When the user presses join/leave (in this client component):
@@ -28,13 +29,19 @@ export default function ResultsDisplay({ sessions, onMemberChange }) {
 
   return (
     <main className="flex flex-col gap-2 overflow-y-auto">
-      <span className="w-full items-end">
+      <span className="flex w-full items-center gap-1">
         <p className="px-2 font-bold">Results shown below.</p>
+				<AskAI
+					question="Which session should I join first?"
+					context={{ preferences: prefs, topSessions: sessions.slice(0, 3) }}
+					side="left-0"
+				/>
       </span>
       {sessions.map((session) => (
         <SessionResult
           key={session.id}
           session={session}
+					prefs={prefs}
           onJoin={() => handleJoin(session)}
 					onLeave={() => handleLeave(session)}
         />
@@ -43,7 +50,7 @@ export default function ResultsDisplay({ sessions, onMemberChange }) {
   );
 }
 
-function SessionResult({ session, onJoin, onLeave }) {
+function SessionResult({ session, prefs, onJoin, onLeave }) {
 	const joined = session.members.includes("You");
 	const isFull = session.members.length >= session.capacity;
 
@@ -65,7 +72,13 @@ function SessionResult({ session, onJoin, onLeave }) {
 
         {/* Compatibility Score and Join Button */}
         <div className="flex flex-col ml-auto mr-2 gap-1">
-          <p className="ml-auto mt-2">{session.compatibility}% Match</p>
+					<div className="ml-auto mt-2 flex items-center gap-1">
+						<p>{session.compatibility}% Match</p>
+						<AskAI
+							question="Why is this session a match for me?"
+							context={{ preferences: prefs, session }}
+						/>
+					</div>
 
           {joined ? (
 						<div>
@@ -111,7 +124,13 @@ function StudyProfile({ session }) {
       <p className="font-bold text-gray-600">Style</p>
       <p className="text-right">{session.style}</p>
 
-      <p className="font-bold text-gray-600">Topics</p>
+			<span className="flex items-start gap-0.5">
+				<p className="font-bold text-gray-600">Topics</p>
+				<AskAI
+					question="What do these topics mean?"
+					context={{ course: session.course, topics: session.topics }}
+				/>
+			</span>
       <p className="text-right">{session.topics}</p>
     </div>
   );
